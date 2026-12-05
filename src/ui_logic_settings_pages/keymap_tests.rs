@@ -117,7 +117,10 @@ fn brackets_turn_sheets_in_the_quick_look_contexts() {
 #[test]
 fn reload_focus_delete_and_close_keys() {
     for preset in PRESETS {
-        key(preset, "F5", "", NONE, "reload");
+        // Commander gives F5 to Copy To; Ctrl+R still reloads there, and the terminal keeps F5.
+        let f5 = if preset == "commander" { "copyToOther" } else { "reload" };
+        key(preset, "F5", "", NONE, f5);
+        key_in(preset, "F5", "", NONE, "reload", Context::Listing, Frontend::Tui);
         key(preset, "R", "", CTRL, "reload");
         key(preset, "Tab", "", CTRL, "focusPreview");
         key(preset, "Tab", "", NONE, "focusNext");
@@ -125,6 +128,34 @@ fn reload_focus_delete_and_close_keys() {
         key(preset, "Delete", "", NONE, "trash");
         key(preset, "W", "", CTRL, "tabClose");
     }
+}
+
+// Commander is Default plus the two-pane commanders' function-key row, in the GUI only.
+#[test]
+fn commander_takes_the_function_key_row() {
+    for (name, action) in [
+        ("F3", "viewDual"),
+        ("F4", "autofitColumns"),
+        ("F5", "copyToOther"),
+        ("F6", "moveToOther"),
+        ("F7", "newFolder"),
+        ("F8", "trash"),
+    ] {
+        key("commander", name, "", NONE, action);
+    }
+    for (name, action) in [("F3", "viewDual"), ("F4", "autofitColumns"), ("F5", "reload")] {
+        key("default", name, "", NONE, action);
+    }
+    for preset in ["default", "vim", "mac", "windows"] {
+        key(preset, "F6", "", NONE, "");
+        key(preset, "F7", "", NONE, "");
+    }
+    // Default's own chords carry over, since only one preset is ever live.
+    key("commander", "1", "", CTRL, "viewList");
+    key("commander", "4", "", CTRL, "viewDual");
+    key("commander", "N", "", CTRL, "windowNew");
+    key("commander", "Z", "", CTRL_SHIFT, "redo");
+    key("commander", "H", "H", SHIFT, "historyBack");
 }
 
 #[test]

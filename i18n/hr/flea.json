@@ -2113,6 +2113,7 @@
   "settings.choice.preset_mac": "Mac",
   "settings.choice.preset_vim": "Vim",
   "settings.choice.preset_windows": "Windows",
+  "settings.choice.preset_commander": "Commander",
   "settings.choice.single_click": "Jedan klik",
   "settings.choice.small": "Malo",
   "settings.choice.start_folder": "Početna mapa",

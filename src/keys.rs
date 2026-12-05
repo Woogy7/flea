@@ -12,7 +12,7 @@ pub use generated::*;
 #[path = "keys_document_tests.rs"]
 mod document_tests;
 
-pub const PRESETS: [&str; 4] = ["default", "vim", "mac", "windows"];
+pub const PRESETS: [&str; 5] = ["default", "vim", "mac", "windows", "commander"];
 pub const CONTROL: u8 = 1;
 pub const SHIFT: u8 = 2;
 pub const ALT: u8 = 4;

@@ -2245,6 +2245,7 @@
   "settings.choice.preset_mac": "Mac",
   "settings.choice.preset_vim": "Vim",
   "settings.choice.preset_windows": "Windows",
+  "settings.choice.preset_commander": "Commander",
   "settings.choice.single_click": "Одне клацання",
   "settings.choice.small": "Малий",
   "settings.choice.start_folder": "Початкова тека",

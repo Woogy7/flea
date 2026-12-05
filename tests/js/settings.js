@@ -133,9 +133,9 @@ function runRows(check) {
     var keys = Settings.rows("keys", { preset: "mac", presetKeys: Keymap.PRESET_KEYS })
     check("the Keys section leads with the preset choice", keys[1].kind, "choice")
     check("and shows the selected preset by name", keys[1].value, "Mac")
-    // The board draws all four, and SettingsRow decides segment against chevron by whether they fit.
-    check("the preset row carries all four names, in the chooser's own order",
-          (keys[1].labels || []).join("|"), "Default|Vim|Mac|Windows")
+    // The board draws all five, and SettingsRow decides segment against chevron by whether they fit.
+    check("the preset row carries all five names, in the chooser's own order",
+          (keys[1].labels || []).join("|"), "Default|Vim|Mac|Windows|Commander")
     // Rule 3: a hint that repeats its control's own four labels is not a hint; this one says what a preset changes.
     check("the preset hint says what changes rather than listing the labels again", keys[2].kind + "|" + keys[2].label, "hint|Keys change, actions do not.")
     check("the Windows preset is shown by name too",

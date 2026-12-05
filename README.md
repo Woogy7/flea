@@ -33,7 +33,7 @@
 - **Devices.** USB and encrypted drives, phones and cameras, mounted from the sidebar.
 - **Disk images.** Write an ISO or IMG to a USB drive, even compressed or zipped, and verify every byte.
 - **Desktop integration.** Default file manager, “Show in folder” and Open/Save dialogs.
-- **Your settings.** Omarchy text sizes, configurable menus, and Default, Vim, Mac or Windows keys.
+- **Your settings.** Omarchy text sizes, configurable menus, and Default, Vim, Mac, Windows or Commander keys.
 
 ## Install
 
@@ -202,6 +202,8 @@ Press **?** for the full keymap, or **,** to change settings.
 | Zoom an image in Quick Look / fit | `+` `-` / `0` |
 
 The Windows preset uses `Ctrl+Shift+1/2/3/4` for views and `Ctrl+Y` for redo.
+The Commander preset adds the function keys of two-pane commanders to Default: `F5` / `F6` copy / move
+to the other pane, `F7` new folder and `F8` move to Trash. `Ctrl+R` reloads there.
 See [the full key table](keys.toml) for preset bindings and pointer actions.
 
 ## Scripts and agents

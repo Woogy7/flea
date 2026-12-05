@@ -82,7 +82,7 @@ fn keys_pane_leads_with_the_preset_choice() {
     let keys = key_rows(&State { preset: "mac", ..State::new(&data) });
     assert_eq!(keys[1].kind, Kind::Choice);
     assert_eq!(say(&keys[1].value), "Mac");
-    assert_eq!(labels(&keys[1]), ["Default", "Vim", "Mac", "Windows"]);
+    assert_eq!(labels(&keys[1]), ["Default", "Vim", "Mac", "Windows", "Commander"]);
     assert_eq!(format!("{:?}|{}", keys[2].kind, say(&keys[2].label)), "Hint|Keys change, actions do not.");
     assert_eq!(say(&key_rows(&State { preset: "windows", ..State::new(&data) })[1].value), "Windows");
     assert_eq!(say(&key_rows(&State { preset: "emacs", ..State::new(&data) })[1].value), "emacs");
@@ -91,8 +91,14 @@ fn keys_pane_leads_with_the_preset_choice() {
 
 #[test]
 fn every_preset_previews_six_bound_examples() {
-    assert_eq!(PRESETS, ["default", "vim", "mac", "windows"]);
-    let primary = [("default", "y,p,dd"), ("vim", "yy,pp,D"), ("mac", "super-c,super-v,delete"), ("windows", "ctrl-c,ctrl-v,delete")];
+    assert_eq!(PRESETS, ["default", "vim", "mac", "windows", "commander"]);
+    let primary = [
+        ("default", "y,p,dd"),
+        ("vim", "yy,pp,D"),
+        ("mac", "super-c,super-v,delete"),
+        ("windows", "ctrl-c,ctrl-v,delete"),
+        ("commander", "y,p,dd"),
+    ];
     let data = json("{}");
     let mut total = 0;
     for (preset, keys) in primary {
@@ -323,5 +329,5 @@ fn an_unbound_key_leaves_its_hint_out_and_no_sentence_is_holed() {
 fn every_preset_section_names_its_own_preset() {
     let data = json("{}");
     let named: Vec<String> = PRESETS.iter().map(|preset| say(&key_rows(&State { preset, ..State::new(&data) })[1].value)).collect();
-    assert_eq!(named, ["Default", "Vim", "Mac", "Windows"]);
+    assert_eq!(named, ["Default", "Vim", "Mac", "Windows", "Commander"]);
 }

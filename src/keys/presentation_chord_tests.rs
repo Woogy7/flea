@@ -49,6 +49,10 @@ fn rows_bound_only_by_a_ctrl_chord_keep_no_hint() {
     ];
     for preset in PRESETS {
         for action in chord_only {
+            // Commander gives New folder its own key, F7.
+            if preset == "commander" && action == "newFolder" {
+                continue;
+            }
             assert_eq!(hint_for(preset, action), "", "{preset} {action}");
         }
     }

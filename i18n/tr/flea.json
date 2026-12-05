@@ -2063,6 +2063,7 @@
   "settings.choice.preset_mac": "Mac",
   "settings.choice.preset_vim": "Vim",
   "settings.choice.preset_windows": "Windows",
+  "settings.choice.preset_commander": "Commander",
   "settings.choice.single_click": "Tek tıklama",
   "settings.choice.small": "Küçük",
   "settings.choice.start_folder": "Başlangıç klasörü",

@@ -101,6 +101,8 @@ mod fileops_menu_tests;
 #[cfg(test)]
 mod fileops_new_file_tests;
 #[cfg(test)]
+mod fileops_other_tests;
+#[cfg(test)]
 mod fileops_tests;
 #[cfg(test)]
 mod filterkeys_tests;

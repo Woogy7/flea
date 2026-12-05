@@ -2154,6 +2154,7 @@
   "settings.choice.preset_mac": "Mac",
   "settings.choice.preset_vim": "Vim",
   "settings.choice.preset_windows": "Windows",
+  "settings.choice.preset_commander": "Commander",
   "settings.choice.single_click": "Jedno kliknutie",
   "settings.choice.small": "Malé",
   "settings.choice.start_folder": "Úvodný priečinok",

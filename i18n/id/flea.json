@@ -936,6 +936,7 @@
   "settings.choice.preset_vim": "Vim",
   "settings.choice.preset_mac": "Mac",
   "settings.choice.preset_windows": "Windows",
+  "settings.choice.preset_commander": "Commander",
   "settings.choice.w160": "160 px",
   "settings.choice.w192": "192 px",
   "settings.choice.w224": "224 px",

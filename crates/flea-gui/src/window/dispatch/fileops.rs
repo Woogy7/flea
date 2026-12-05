@@ -15,6 +15,9 @@ const ARM_OWNER: u64 = 2;
 #[path = "fileops_route.rs"]
 mod route;
 
+#[path = "fileops_other.rs"]
+mod other;
+
 /// What the family holds between orders: the dd arm and the Delete permanently snapshot each side has out.
 #[derive(Default)]
 pub(crate) struct Held {
@@ -80,6 +83,8 @@ pub(super) fn run(
                 "trashArm" => shell.fileops_arm(side, event.seat, cx),
                 "deletePermanently" => shell.fileops_delete(side, None, cx),
                 "newFolder" => shell.fileops_new_folder(side, None, cx),
+                "copyToOther" => shell.fileops_to_other(side, false, window, cx),
+                "moveToOther" => shell.fileops_to_other(side, true, window, cx),
                 _ => return false,
             }
             true
