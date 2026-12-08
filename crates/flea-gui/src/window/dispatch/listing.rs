@@ -35,6 +35,10 @@ pub(super) fn run(
         );
         return true;
     }
+    if event.context == Keys::Listing && matches!(event.action, "otherPaneRight" | "otherPaneLeft") {
+        shell.other_pane_here(side, event.action == "otherPaneRight", window, cx);
+        return true;
+    }
     // WindowBody.qml: the side buttons belong to the window, decided by Nav.js mouseBack and MouseNav.js forward.
     let pointer = match event.action {
         "backOrParent" => Some(Step::MouseBack),

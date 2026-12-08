@@ -794,7 +794,7 @@ sheet = false
 move = ["cursorDown", "cursorUp", "cursorFirst", "cursorLast", "pageDown", "pageUp", "open",
         "parent", "pageForward", "historyBack", "historyForward", "focusNext", "focusPrevious", "focusPreview",
         "tabNew", "openTab", "tabClose", "tabNext", "tabPrevious", "tabMoveLeft", "tabMoveRight", "windowNew", "escape",
-        "carry"]
+        "carry", "otherPaneRight", "otherPaneLeft"]
 look = ["viewList", "viewColumns", "viewGrid", "viewDual", "togglePreview", "factsToggle", "loadPreview", "preview", "previewPageForward", "previewPageBack",
         "toggleHidden", "sidebar", "zoomIn", "zoomOut", "expand", "openInPlace", "closeInPlace", "mute", "textSizeUp", "textSizeDown",
         "textSizeReset", "keymapSheet"]
@@ -817,7 +817,7 @@ mirrors = [
     ["cursorDown", "cursorUp"], ["cursorFirst", "cursorLast"], ["pageDown", "pageUp"],
     ["historyBack", "historyForward"], ["tabNext", "tabPrevious"], ["tabMoveLeft", "tabMoveRight"],
     ["zoomIn", "zoomOut"], ["textSizeUp", "textSizeDown"], ["extendDown", "extendUp"],
-    ["extendLeft", "extendRight"]
+    ["extendLeft", "extendRight"], ["otherPaneRight", "otherPaneLeft"]
 ]
 
 # Spellings that win a sheet cap tie, per preset name; "all" applies to every preset.
@@ -1046,6 +1046,8 @@ tabMoveLeft = "Move tab left"
 tabMoveRight = "Move tab right"
 windowNew = "New window"
 escape = "Close or go back"
+otherPaneRight = "Sync other pane"
+otherPaneLeft = "Sync other pane"
 openInPlace = "Open in place"
 closeInPlace = "Close in place"
 viewList = "List view"
@@ -2173,7 +2175,8 @@ context = "listing"
 # Default's own rows above rather than inheriting them. F3 (dual pane) and F4 (autofit) stay as every
 # preset has them, and Space is already Quick Look. F5 and F6 open the Copy To and Move To card with the other pane's folder filled in, so Enter
 # confirms and Escape cancels; outside the dual pane the card names the current folder, as the menu
-# row does. F5 no longer reloads here; Ctrl+R does (GUI only).
+# row does. F5 no longer reloads here; Ctrl+R does (GUI only). Ctrl+Right and Ctrl+Left point the other
+# pane at the focused pane's folder; outside the dual pane they keep their open and close in place.
 [[preset]]
 name = "commander"
 mods = "ctrl"
@@ -2283,6 +2286,26 @@ key = "F8"
 keys = "f8"
 action = "trash"
 label = "move to Trash"
+frontend = "gui"
+context = "listing"
+
+[[preset]]
+name = "commander"
+mods = "ctrl"
+key = "Right"
+keys = "ctrl-right"
+action = "otherPaneRight"
+label = "Sync other pane"
+frontend = "gui"
+context = "listing"
+
+[[preset]]
+name = "commander"
+mods = "ctrl"
+key = "Left"
+keys = "ctrl-left"
+action = "otherPaneLeft"
+label = "Sync other pane"
 frontend = "gui"
 context = "listing"
 

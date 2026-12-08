@@ -1,5 +1,9 @@
 //! F5 and F6: Copy To and Move To from the keyboard, aimed at the other pane in the dual view.
-use crate::{state::Shell, window::startup::View};
+//! Ctrl+Right and Ctrl+Left in Commander: the other pane opens the focused pane's folder.
+use crate::{
+    state::Shell,
+    window::{navigate::Step, outline::Input, startup::View},
+};
 use gpui::{Context, Window};
 
 impl Shell {
@@ -57,5 +61,31 @@ impl Shell {
         });
         self.show_operation(&view, cx);
         self.flush_operations(side, cx);
+    }
+
+    /// Commander's Ctrl+Right and Ctrl+Left. In the dual view the other pane opens this pane's folder and
+    /// focus stays here; anywhere else the key keeps its open or close in place.
+    pub(in crate::window::dispatch) fn other_pane_here(
+        &mut self,
+        side: usize,
+        open: bool,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        if self.view != View::Dual || side > 1 {
+            return self.outline_action(side, open, Input::Key, window, cx);
+        }
+        // Trash is a view of its own, not a folder the other pane can open.
+        if self.trash.as_ref().is_some_and(|trash| trash.side == side) && self.trash_opened(cx) {
+            return;
+        }
+        let Some(path) = self.panes[side]
+            .as_ref()
+            .map(|host| host.path.clone())
+            .filter(|path| !path.is_empty())
+        else {
+            return;
+        };
+        let _ = self.step(1 - side, Step::OpenPlace(path), window, cx);
     }
 }

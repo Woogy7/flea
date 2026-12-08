@@ -90,3 +90,61 @@ fn f5_outside_dual_names_the_current_folder(cx: &mut TestAppContext) {
     assert_eq!(card(&shell, cx), Some((id, false, "/files".into())));
     shell.update(cx, |shell, _| shell.stop_for_app_quit());
 }
+
+// The dual launch with the right pane moved on to /elsewhere, so the two panes show different folders.
+fn apart(cx: &mut TestAppContext) -> (Entity<Shell>, &mut VisualTestContext) {
+    let (shell, cx) = dual(cx);
+    cx.update(|window, cx| {
+        shell.update(cx, |shell, cx| {
+            let step = crate::window::navigate::Step::Open("/elsewhere".into());
+            assert_eq!(shell.step(1, step, window, cx), Ok(true));
+        });
+    });
+    land_on(&shell, cx, 1, "/elsewhere", home(), home().len(), 2);
+    settle(cx);
+    assert_eq!(asked_on(&shell, cx, 1), "/elsewhere");
+    (shell, cx)
+}
+
+fn follow(key: &str, from: usize, cx: &mut TestAppContext) {
+    let (shell, cx) = apart(cx);
+    shell.update(cx, |shell, _| shell.focus_side = from);
+    let here = asked_on(&shell, cx, from);
+    cx.simulate_keystrokes(key);
+    settle(cx);
+    assert_eq!(
+        asked_on(&shell, cx, 1 - from),
+        here,
+        "{key} on side {from} points the other pane at its folder"
+    );
+    assert_eq!(asked_on(&shell, cx, from), here, "the focused pane stays");
+    shell.read_with(cx, |shell, _| assert_eq!(shell.focus_side, from));
+    shell.update(cx, |shell, _| shell.stop_for_app_quit());
+}
+
+#[gpui::test]
+fn ctrl_right_points_the_right_pane_at_the_left_folder(cx: &mut TestAppContext) {
+    follow("ctrl-right", 0, cx);
+}
+
+#[gpui::test]
+fn ctrl_left_points_the_left_pane_at_the_right_folder(cx: &mut TestAppContext) {
+    follow("ctrl-left", 1, cx);
+}
+
+// Outside Dual, Commander's Ctrl+Right sends what Default's open in place sends.
+#[gpui::test]
+fn ctrl_right_outside_dual_keeps_open_in_place(cx: &mut TestAppContext) {
+    let mut lines = Vec::new();
+    for keys in ["default", "commander"] {
+        let (shell, cx) = super::test_shell::open_root(cx, keys);
+        land(&shell, cx, "/files", vec![super::test_shell::row("A", true)], 1);
+        super::test_shell::sent();
+        cx.simulate_keystrokes("ctrl-right");
+        settle(cx);
+        lines.push(super::test_shell::sent());
+        shell.update(cx, |shell, _| shell.stop_for_app_quit());
+    }
+    assert!(!lines[0].is_empty(), "open in place asks for the folder's rows");
+    assert_eq!(lines[0], lines[1]);
+}
