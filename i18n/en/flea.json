@@ -2510,6 +2510,8 @@
   "keys.action.escape": "Close or go back",
   "keys.action.otherPaneRight": "Sync other pane",
   "keys.action.otherPaneLeft": "Sync other pane",
+  "keys.action.paneLeft": "Switch pane",
+  "keys.action.paneRight": "Switch pane",
   "keys.action.openInPlace": "Open in place",
   "keys.action.closeInPlace": "Close in place",
   "keys.action.viewList": "List view",

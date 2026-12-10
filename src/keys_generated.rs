@@ -101,6 +101,8 @@ pub static PRESET_KEYS: &[Binding] = &[
     Binding::new("commander", "none", "F8", "f8", "trash", "listing", "gui", 0, 1, "keys.action.trash", true),
     Binding::new("commander", "ctrl", "Right", "ctrl-right", "otherPaneRight", "listing", "gui", 1, 1, "keys.action.otherPaneRight", true),
     Binding::new("commander", "ctrl", "Left", "ctrl-left", "otherPaneLeft", "listing", "gui", 1, 1, "keys.action.otherPaneLeft", true),
+    Binding::new("commander", "alt", "Left", "alt-left", "paneLeft", "listing", "gui", 4, 1, "keys.action.paneLeft", true),
+    Binding::new("commander", "alt", "Right", "alt-right", "paneRight", "listing", "gui", 4, 1, "keys.action.paneRight", true),
     Binding::new("all", "shift", "F10", "shift-f10", "menu", "listing,rail", "all", 2, 3, "keys.action.menu", true),
     Binding::new("all", "none", "Down", "down", "cursorDown", "rail,menu,panel,preview,pdf,media", "all", 0, 126, "keys.label.104788780cb6", true),
     Binding::new("all", "none", "Up", "up", "cursorUp", "rail,menu,panel,preview,pdf,media", "all", 0, 126, "keys.label.949098c84f5d", true),
@@ -332,7 +334,7 @@ pub static BASE_SHEET: &[SheetBinding] = &[
 
 #[rustfmt::skip]
 pub static SHEET_GROUPS: &[SheetGroup] = &[
-    SheetGroup { id: "move", label_key: "keys.group.move", actions: &["cursorDown", "cursorUp", "cursorFirst", "cursorLast", "pageDown", "pageUp", "open", "parent", "pageForward", "historyBack", "historyForward", "focusNext", "focusPrevious", "focusPreview", "tabNew", "openTab", "tabClose", "tabNext", "tabPrevious", "tabMoveLeft", "tabMoveRight", "windowNew", "escape", "carry", "otherPaneRight", "otherPaneLeft"] },
+    SheetGroup { id: "move", label_key: "keys.group.move", actions: &["cursorDown", "cursorUp", "cursorFirst", "cursorLast", "pageDown", "pageUp", "open", "parent", "pageForward", "historyBack", "historyForward", "focusNext", "focusPrevious", "focusPreview", "tabNew", "openTab", "tabClose", "tabNext", "tabPrevious", "tabMoveLeft", "tabMoveRight", "windowNew", "escape", "carry", "otherPaneRight", "otherPaneLeft", "paneLeft", "paneRight"] },
     SheetGroup { id: "look", label_key: "keys.group.look", actions: &["viewList", "viewColumns", "viewGrid", "viewDual", "togglePreview", "factsToggle", "loadPreview", "preview", "previewPageForward", "previewPageBack", "toggleHidden", "sidebar", "zoomIn", "zoomOut", "expand", "openInPlace", "closeInPlace", "mute", "textSizeUp", "textSizeDown", "textSizeReset", "keymapSheet"] },
     SheetGroup { id: "find", label_key: "keys.group.find", actions: &["filter", "search", "searchContents", "keepResults", "reveal", "sortNext", "sortReverse", "pathBar", "reload"] },
     SheetGroup { id: "change", label_key: "keys.group.change", actions: &["copy", "cut", "paste", "movePaste", "copyToOther", "moveToOther", "duplicate", "rename", "trash", "deletePermanently", "undo", "redo", "newFolder", "copydirpath", "copyPath", "openAgent", "toggleSelect", "selectAll", "extendDown", "extendUp", "extendLeft", "extendRight", "menu", "properties", "addNetwork", "eject", "openTerminal", "settings", "autofitColumns", "copyAs", "pasteAs", "invertSelection", "tags", "print"] },
@@ -375,6 +377,7 @@ pub static SHEET_MIRRORS: &[[&str; 2]] = &[
     ["extendDown", "extendUp"],
     ["extendLeft", "extendRight"],
     ["otherPaneRight", "otherPaneLeft"],
+    ["paneLeft", "paneRight"],
 ];
 
 #[rustfmt::skip]

@@ -794,7 +794,7 @@ sheet = false
 move = ["cursorDown", "cursorUp", "cursorFirst", "cursorLast", "pageDown", "pageUp", "open",
         "parent", "pageForward", "historyBack", "historyForward", "focusNext", "focusPrevious", "focusPreview",
         "tabNew", "openTab", "tabClose", "tabNext", "tabPrevious", "tabMoveLeft", "tabMoveRight", "windowNew", "escape",
-        "carry", "otherPaneRight", "otherPaneLeft"]
+        "carry", "otherPaneRight", "otherPaneLeft", "paneLeft", "paneRight"]
 look = ["viewList", "viewColumns", "viewGrid", "viewDual", "togglePreview", "factsToggle", "loadPreview", "preview", "previewPageForward", "previewPageBack",
         "toggleHidden", "sidebar", "zoomIn", "zoomOut", "expand", "openInPlace", "closeInPlace", "mute", "textSizeUp", "textSizeDown",
         "textSizeReset", "keymapSheet"]
@@ -817,7 +817,7 @@ mirrors = [
     ["cursorDown", "cursorUp"], ["cursorFirst", "cursorLast"], ["pageDown", "pageUp"],
     ["historyBack", "historyForward"], ["tabNext", "tabPrevious"], ["tabMoveLeft", "tabMoveRight"],
     ["zoomIn", "zoomOut"], ["textSizeUp", "textSizeDown"], ["extendDown", "extendUp"],
-    ["extendLeft", "extendRight"], ["otherPaneRight", "otherPaneLeft"]
+    ["extendLeft", "extendRight"], ["otherPaneRight", "otherPaneLeft"], ["paneLeft", "paneRight"]
 ]
 
 # Spellings that win a sheet cap tie, per preset name; "all" applies to every preset.
@@ -1048,6 +1048,8 @@ windowNew = "New window"
 escape = "Close or go back"
 otherPaneRight = "Sync other pane"
 otherPaneLeft = "Sync other pane"
+paneLeft = "Switch pane"
+paneRight = "Switch pane"
 openInPlace = "Open in place"
 closeInPlace = "Close in place"
 viewList = "List view"
@@ -2177,6 +2179,8 @@ context = "listing"
 # confirms and Escape cancels; outside the dual pane the card names the current folder, as the menu
 # row does. F5 no longer reloads here; Ctrl+R does (GUI only). Ctrl+Right and Ctrl+Left point the other
 # pane at the focused pane's folder; outside the dual pane they keep their open and close in place.
+# Alt+Left and Alt+Right move focus to the left or right pane, the way Tab only does one way round;
+# outside the dual pane they do nothing.
 [[preset]]
 name = "commander"
 mods = "ctrl"
@@ -2306,6 +2310,26 @@ key = "Left"
 keys = "ctrl-left"
 action = "otherPaneLeft"
 label = "Sync other pane"
+frontend = "gui"
+context = "listing"
+
+[[preset]]
+name = "commander"
+mods = "alt"
+key = "Left"
+keys = "alt-left"
+action = "paneLeft"
+label = "Switch pane"
+frontend = "gui"
+context = "listing"
+
+[[preset]]
+name = "commander"
+mods = "alt"
+key = "Right"
+keys = "alt-right"
+action = "paneRight"
+label = "Switch pane"
 frontend = "gui"
 context = "listing"
 

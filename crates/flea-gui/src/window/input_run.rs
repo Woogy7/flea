@@ -49,6 +49,11 @@ impl Shell {
         {
             return KeyRun::Ran;
         }
+        // Choosing a side is never a row action, so a pane still listing does not hold it back.
+        if listing && matches!(action, "paneLeft" | "paneRight") {
+            self.dual_pane_key(usize::from(action == "paneRight"), window, cx);
+            return KeyRun::Ran;
+        }
         // A listing out swallows every row action, modified or not, but the answered list.
         if matches!(action, "focusNext" | "focusPrevious") {
             self.input_action(action, window, cx);

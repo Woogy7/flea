@@ -62,6 +62,25 @@ impl Shell {
         true
     }
 
+    /// Commander's Alt+Left and Alt+Right: the list on that side takes focus in Dual; elsewhere nothing moves.
+    pub(crate) fn dual_pane_key(
+        &mut self,
+        side: usize,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        if self.view != View::Dual || side > 1 || self.panes[side].is_none() {
+            return;
+        }
+        if side == self.focus_side && self.focus_view(window, cx) == "list" {
+            return;
+        }
+        self.keyboard.disarm();
+        self.focus_pane(side, cx);
+        self.enter_list_stop(true, window, cx);
+        cx.notify();
+    }
+
     /// One step of the Dual ring from stop `current`: 0 and 1 the lists, 2 the rail, 3 the chrome, 4 the tab strip.
     pub(crate) fn dual_walk(
         &mut self,
